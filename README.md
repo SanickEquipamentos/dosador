@@ -16,6 +16,8 @@ Simulador de operação do dosador gravimétrico Rotoline com calha vibratória 
   4. **Enviar receita** grava 0x0300–0x0307 e o SP; **Ligar** pede confirmação antes de escrever O = 1.
   - Ao desconectar ou fechar a página, o watchdog do MP2026 (0x0104, padrão 1000 ms) desliga a operação.
 
+Os registradores usados estão em [MODBUS.md](MODBUS.md).
+
 ## Base dos valores
 
 - Vazões estimadas da calha LINEAR2026 150 × 60 × 510 mm a 56 Hz, com pó polímero, a partir de ensaio em bancada escalado pela área da seção. A curva definitiva será medida na calha final.
