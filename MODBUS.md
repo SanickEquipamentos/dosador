@@ -31,7 +31,7 @@ Registradores do controlador MP2026 da Sanick que o simulador usa no modo **Equi
 
 | Endereço | Nome | Acesso | Unidade / faixa | Descrição |
 |---|---|---|---|---|
-| 0x0200 | Palavra de estado | R | bits | bit0 pronto · bit1 vibrando · bit2 desacelerando · bit3 alarme ativo · bit4 watchdog expirou · bit5 sensor em comunicação · bit6 SP atingido |
+| 0x0200 | Palavra de estado | R | bits | bit0 pronto · bit1 vibrando · bit2 desacelerando · bit3 alarme ativo · bit4 watchdog expirou · bit5 sensor em comunicação · bit6 SP atingido · bit7 nível mínimo atingido · bit8 nível máximo atingido |
 | 0x0201 | Velocidade atual | R | 0–100 % | Velocidade aplicada no momento (S ou T) |
 | 0x0202 | Corrente de saída | R | mA | RMS na bobina |
 | 0x0203 | Tensão de saída | R | 0,1 V | RMS |
@@ -63,7 +63,16 @@ Registradores do controlador MP2026 da Sanick que o simulador usa no modo **Equi
 | 0x0402–0x0403 | SP · valor alvo | RW | U32 | Valor alvo (g) |
 | 0x0404–0x0405 | CNTBATCH | RW | U32 | Amostras contadas no lote |
 | 0x0406 | Presença do recipiente | R | 0–1 | 1 = recipiente presente |
-| 0x0407 | Altura do silo | R | mm | Altura de instalação menos a distância lida pelo sensor de nível a laser |
+| 0x0407 | Nível do silo | R | 0,1 % (0–1000) | Entrada analógica 0–10 V: nível contínuo, 0 V = 0 % e 10 V = 100 %. Com duas chaves PNP: 0 = abaixo do mínimo · 500 = entre mínimo e máximo · 1000 = no máximo; o estado de cada chave está nos bits 7 e 8 de 0x0200 |
+
+## Sensor de nível do silo
+
+O MP2026 aceita dois tipos de sensor de nível, escolhidos na configuração:
+
+- **Contínuo, 0–10 V** (laser, radar ou ultrassom com saída analógica): 0x0407 dá o nível em 0,1 %.
+- **Duas chaves PNP 24 Vcc** (nível mínimo e máximo): os bits 7 e 8 de 0x0200 dão o estado de cada chave, e 0x0407 resume em 0, 500 ou 1000.
+
+Nos dois casos, abaixo do nível mínimo o MP2026 termina a dose em andamento e bloqueia a próxima.
 
 ## Alarmes (0x0206)
 
